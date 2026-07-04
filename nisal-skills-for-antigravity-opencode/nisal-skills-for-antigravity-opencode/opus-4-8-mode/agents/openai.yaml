@@ -1,0 +1,4 @@
+interface:
+  display_name: "Opus 4.8 Mode"
+  short_description: "Use Opus-class model routing or equivalent deep-work behavior."
+  default_prompt: "Use $opus-4-8-mode for this task. Choose an Opus-class model only when the work needs it, otherwise emulate the workflow efficiently."

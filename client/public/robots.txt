@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+Disallow: /admin
+Disallow: /customer
+Disallow: /checkout
+Disallow: /cart
+Sitemap: http://localhost:5183/sitemap.xml

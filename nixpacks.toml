@@ -1,0 +1,11 @@
+[phases.setup]
+nixPkgs = ["nodejs_22"]
+
+[phases.install]
+cmds = ["npm install --omit=dev --workspace=server"]
+
+[phases.build]
+cmds = ["echo 'API server ready'"]
+
+[start]
+cmd = "npm run start --workspace server"

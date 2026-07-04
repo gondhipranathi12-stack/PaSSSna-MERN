@@ -1,0 +1,9 @@
+node_modules
+dist
+dist-admin
+screenshots
+*.png
+.chrome*
+.pw*
+npm-debug.log*
+.DS_Store

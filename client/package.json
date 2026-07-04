@@ -1,0 +1,39 @@
+{
+  "name": "passsna-client",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "seo:generate": "node scripts/generate-seo.mjs",
+    "prebuild": "npm run seo:generate",
+    "prebuild:customer": "npm run seo:generate",
+    "prebuild:admin": "npm run seo:generate",
+    "prebuild:admin:vercel": "npm run seo:generate",
+    "dev": "vite --host 0.0.0.0",
+    "dev:customer": "vite --host 0.0.0.0 --mode customer",
+    "dev:admin": "vite --host 0.0.0.0 --mode admin --port 5174",
+    "build": "vite build",
+    "build:customer": "vite build --mode customer",
+    "build:admin": "vite build --mode admin --outDir dist-admin",
+    "build:admin:vercel": "vite build --mode admin --outDir dist",
+    "test": "vitest run",
+    "preview": "vite preview --host 0.0.0.0"
+  },
+  "dependencies": {
+    "@react-oauth/google": "^0.13.5",
+    "@testing-library/react": "^16.3.2",
+    "@vitejs/plugin-react": "^4.3.4",
+    "framer-motion": "^11.18.2",
+    "jsdom": "^29.1.1",
+    "lucide-react": "^0.468.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "react-router-dom": "^7.1.1",
+    "recharts": "^3.9.0",
+    "socket.io-client": "^4.8.1",
+    "vitest": "^4.1.8"
+  },
+  "devDependencies": {
+    "vite": "^6.0.7"
+  }
+}

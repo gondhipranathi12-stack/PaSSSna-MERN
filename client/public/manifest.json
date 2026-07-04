@@ -1,0 +1,33 @@
+{
+  "name": "PaSSSna Restaurant",
+  "short_name": "PaSSSna",
+  "description": "Order food, reserve tables, track updates, and view offers from PaSSSna Restaurant.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#f3eee7",
+  "theme_color": "#641312",
+  "orientation": "portrait-primary",
+  "icons": [
+    {
+      "src": "/passsna-logo.png",
+      "sizes": "1636x650",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Order Food",
+      "short_name": "Menu",
+      "url": "/menu",
+      "description": "Browse the PaSSSna menu"
+    },
+    {
+      "name": "Book Table",
+      "short_name": "Reserve",
+      "url": "/reservation",
+      "description": "Reserve a dining table"
+    }
+  ]
+}

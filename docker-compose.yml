@@ -1,0 +1,109 @@
+services:
+  mongo:
+    image: mongo:7
+    container_name: passsna-mongo
+    restart: unless-stopped
+    ports:
+      - "27018:27017"
+    volumes:
+      - mongo-data:/data/db
+    command: ["mongod", "--replSet", "rs0", "--bind_ip_all"]
+    healthcheck:
+      test: mongosh --quiet --eval 'db.runCommand("ping").ok' | grep -q 1
+      interval: 10s
+      retries: 20
+      start_period: 15s
+
+  mongo-init:
+    image: mongo:7
+    container_name: passsna-mongo-init
+    restart: "no"
+    depends_on:
+      mongo:
+        condition: service_healthy
+    command: >
+      mongosh --host mongo:27017 --eval '
+        try { rs.status() } catch(e) {
+          rs.initiate({
+            _id: "rs0",
+            members: [{ _id: 0, host: "mongo:27017" }]
+          })
+        }
+      '
+
+  redis:
+    image: redis:7-alpine
+    container_name: passsna-redis
+    restart: unless-stopped
+    ports:
+      - "6380:6379"
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      retries: 5
+
+  server:
+    build:
+      context: .
+      dockerfile: server/Dockerfile
+    container_name: passsna-server
+    restart: unless-stopped
+    env_file:
+      - .env
+    environment:
+      MONGO_URI: mongodb://mongo:27017/passsna_mern
+      REDIS_URL: redis://redis:6379
+      SERVER_URL: http://localhost:${API_PORT:-5000}
+      CLIENT_URL: http://localhost:5183,http://127.0.0.1:5183,http://localhost:5174,http://127.0.0.1:5174,http://localhost:5173,http://127.0.0.1:5173
+    ports:
+      - "${API_PORT:-5000}:5000"
+    command: node server/src/index.js
+    depends_on:
+      mongo:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    volumes:
+      - ./server/src:/app/server/src
+      - ./server/reports:/app/server/reports
+
+  client:
+    build:
+      context: ./client
+    container_name: passsna-client
+    restart: unless-stopped
+    environment:
+      VITE_APP_TARGET: customer
+      VITE_PROXY_TARGET: http://server:5000
+      VITE_PUBLIC_SITE_URL: http://localhost:5183
+      VITE_CUSTOMER_SITE_URL: http://localhost:5183
+      VITE_VAPID_PUBLIC_KEY: BJiUhxgYe_ROAyPVy2IHSlcXawBbNY9HC3ZFT1s5WZstuUSwH9HnA3blR2oIgZBHaXGnqhoMntT_Dzhhjudq6Is
+    ports:
+      - "5183:5173"
+    depends_on:
+      - server
+    volumes:
+      - ./client/src:/app/src
+      - ./client/public:/app/public
+
+  admin:
+    build:
+      context: ./client
+    container_name: passsna-admin
+    restart: unless-stopped
+    environment:
+      VITE_APP_TARGET: admin
+      VITE_PROXY_TARGET: http://server:5000
+      VITE_PUBLIC_SITE_URL: http://localhost:5174
+      VITE_CUSTOMER_SITE_URL: http://localhost:5183
+      VITE_VAPID_PUBLIC_KEY: BJiUhxgYe_ROAyPVy2IHSlcXawBbNY9HC3ZFT1s5WZstuUSwH9HnA3blR2oIgZBHaXGnqhoMntT_Dzhhjudq6Is
+    ports:
+      - "5174:5173"
+    depends_on:
+      - server
+    volumes:
+      - ./client/src:/app/src
+      - ./client/public:/app/public
+
+volumes:
+  mongo-data:

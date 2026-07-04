@@ -1,0 +1,28 @@
+{
+  "name": "passsna-mern",
+  "private": true,
+  "version": "0.1.0",
+  "description": "PaSSSna Restaurant MERN recreation with Docker, MongoDB, Cloudinary, and Resend.",
+  "scripts": {
+    "dev": "concurrently \"npm run dev --workspace server\" \"npm run dev --workspace client\"",
+    "dev:local-stack": "node scripts/start-local-stack.cjs",
+    "dev:customer": "npm run dev:customer --workspace client",
+    "dev:admin": "npm run dev:admin --workspace client",
+    "build": "npm run build --workspace client",
+    "build:customer": "npm run build:customer --workspace client",
+    "build:admin": "npm run build:admin --workspace client",
+    "start": "npm run start --workspace server",
+    "seed": "npm run seed --workspace server",
+    "test": "npm run test --workspace server && npm run test --workspace client",
+    "quality": "npm test --workspace server && npm run build --workspace client && npm run build:admin --workspace client && npm audit --workspaces --audit-level=moderate",
+    "docker:up": "docker compose up --build",
+    "docker:down": "docker compose down"
+  },
+  "workspaces": [
+    "client",
+    "server"
+  ],
+  "devDependencies": {
+    "concurrently": "^8.2.2"
+  }
+}

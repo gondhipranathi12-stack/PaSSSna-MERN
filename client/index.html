@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+  <head>
+  <link rel="preconnect" href="https://fonts.googleapis.com" crossorigin />
+  <link rel="dns-prefetch" href="https://fonts.googleapis.com" />
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXXXXX"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-XXXXXXXXXX');
+  </script>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="PaSSSna Restaurant serves Sri Lankan-inspired food with online ordering, table reservations, offers, and customer-friendly service." />
+    <meta name="robots" content="index,follow" />
+    <meta property="og:title" content="PaSSSna Restaurant" />
+    <meta property="og:description" content="Order food, reserve tables, and explore offers from PaSSSna Restaurant." />
+    <meta property="og:type" content="website" />
+    <meta property="og:image" content="/hero-restaurant.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="canonical" href="/" />
+    <link rel="manifest" href="/manifest.json" />
+    <link rel="apple-touch-icon" href="/passsna-logo.png" />
+    <meta name="theme-color" content="#641312" />
+    <title>PaSSSna Restaurant</title>
+    <style>
+      .initial-loader {
+        position: fixed;
+        inset: 0;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        background-color: #fffaf4; /* Soft background color for the site */
+        z-index: 99999;
+      }
+      .spinner-balls {
+        position: relative;
+        width: 56px;
+        height: 56px;
+        animation: loader-spin 1.4s linear infinite;
+      }
+      .spinner-balls div {
+        position: absolute;
+        width: 22px;
+        height: 22px;
+        border-radius: 50%;
+        top: 0;
+        bottom: 0;
+        margin: auto;
+      }
+      .spinner-balls div:nth-child(1) {
+        left: 0;
+        background-color: #b4232c; /* PaSSSna Red */
+        animation: loader-pulse1 1.4s ease-in-out infinite;
+      }
+      .spinner-balls div:nth-child(2) {
+        right: 0;
+        background-color: #c99335; /* PaSSSna Gold */
+        animation: loader-pulse2 1.4s ease-in-out infinite;
+      }
+      @keyframes loader-spin {
+        100% { transform: rotate(360deg); }
+      }
+      @keyframes loader-pulse1 {
+        0%, 100% { transform: scale(1); }
+        50% { transform: scale(0.4); }
+      }
+      @keyframes loader-pulse2 {
+        0%, 100% { transform: scale(0.4); }
+        50% { transform: scale(1); }
+      }
+    </style>
+  </head>
+  <body>
+    <div id="root" style="width: 100%; max-width: 100%;">
+      <div class="initial-loader">
+        <div class="spinner-balls">
+          <div></div>
+          <div></div>
+        </div>
+      </div>
+    </div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>
